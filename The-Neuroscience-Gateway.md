@@ -1,1 +1,3 @@
-it's cool
+The Neuroscience Gateway is an NIH funded project that allows neuroscience researchers access to super computing hardware to submit jobs to. Jobs can be created and submitted via a simple web portal that researchers can register to obtain access to. NSG hosts a variety of different tools relevant to the neuroscience community.
+
+NSG also provides access for the broader community to run jobs on the HiAER-Spike platform. After registering for an account with NSG jobs can be submitted as outlined below.
