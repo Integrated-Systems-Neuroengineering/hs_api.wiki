@@ -1,68 +1,66 @@
-* Defining A Network
-#+attr_html: :width 1000px
-[[file:example_network.png]]
-** Import the Needed Libraries
-#+BEGIN_SRC python
+# Defining A Network
+
+## Import the Needed Libraries
+```python
 from l2s.api import CRI_network
-#+END_SRC
-** Defining the Configuration Dictionary
+```
+## Defining the Configuration Dictionary
 - specifies properties shared by every neuron in network
 - *neuron_type* specifies the type of neuron model to use
 - *global_neuron_params* is a sub-dictionary of the configuration dictionary
   - *v_thr* is in the *global_neuron_params* dictionary, it sets the membrane potential threshold for all neurons in the network
-#+BEGIN_SRC python
+```python
 configuration = {}
     configuration['neuron_type'] = "I&F"
     configuration['global_neuron_params'] = {}
     configuration['global_neuron_params']['v_thr'] = 4
-#+END_SRC
-** Defining the Axons Dictionary
+```
+## Defining the Axons Dictionary
 - axons represent incoming synapses to the network
 - each axon has one or more postsynaptic neurons
 - user's can manually send spikes over axons at each timestep
-#+BEGIN_SRC python
+```python
 axons = {'alpha': [('a', 3),('c', 2)],
              'beta': [('b', 3)]}
-#+END_SRC
-** Defining the Connections Dictionary
+```
+## Defining the Connections Dictionary
 - connections defines the neurons in the network and the synapses between them
 - each neuron may have synapses to zero, one, or many postsynaptic neurons
 - keys in the connections and axons dictionaries must be mutually exclusive
-#+BEGIN_SRC python
+```python
 connections = {'a': [('b', 1), ('d', 2)],
                    'b': [],
                    'c': [],
                    'd': [('c', 1)]}
-#+END_SRC
-** Defining the Outputs List
+```
+## Defining the Outputs List
 - outputs defines the neurons in the network the user wishes to receive spikes from
 - each element in the list is the key of a neuron in the connections dictionary
-#+BEGIN_SRC python
+```python
 outputs = ['a', 'b']
-#+END_SRC
-* Initializing a Network
+```
+# Initializing a Network
 - a CRI_network object must be constructed using the previously defined dictionaries and list
-#+BEGIN_SRC python
+```python
 network = CRI_network(axons=axons,connections=connections,config=config,outputs=outputs)
-#+END_SRC
-* Running a Timestep
+```
+# Running a Timestep
 - the *.step()* method executes a single timestep
 - inputs may be provided at each timestep
   - inputs take the form of a list of axons to send spikes over at the given timestep
 - a list of spikes is returned
 - the *membranePotential* parameter may be set to *True* to return membrane potentials for all neurons in the network
-#+BEGIN_SRC python
+```python
 inputs = ['alpha','beta']
 currSpikes = network.step(inputs)
-#Alternative
+```
+```python
 potentials, currSpikes = network.step(inputs, membranePotential=True)
-#+END_SRC
-* Updating Synapses
+```
+# Updating Synapses
 - network topologies are frozen at object creation
 - however the weights of existing synapses may be altered
-#+BEGIN_SRC python
+```python
 currWeight = network.read_synapse('a', 'b')
 network.write_synapse('a', 'b', 2)
-#+END_SRC
-
- 
+```
