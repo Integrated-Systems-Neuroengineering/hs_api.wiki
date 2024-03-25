@@ -1,4 +1,5 @@
 # Defining A Network
+The example network we'll define consists of 4 neurons (A, B, C, and D), 2 Axons, (&alpha; and &beta;), and 6 synapses.
 ![example_network](https://github.com/Integrated-Systems-Neuroengineering/hs_api/assets/87155106/c74939fb-3117-49be-9eb5-f07ced8e23e5)
 ## Import the Needed Libraries
 ```python
