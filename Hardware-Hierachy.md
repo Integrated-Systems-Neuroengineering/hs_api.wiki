@@ -2,3 +2,4 @@ The architecture of HiAER-Spike utilizes a rack of 6 servers. Five of these serv
 
 Each FPGA, in turn, contains multiple SNN cores that run fully parallel with dedicated interfaces to the on-module SDRAM. Multiple layers of multicast address-event routing schemes (Network on Chip, Firefly, and Ethernet) allow spikes to travel efficiently between servers, FPGAs, and cores.
 
+<img width="784" alt="server-arch" src="https://github.com/Integrated-Systems-Neuroengineering/hs_api/assets/87155106/dff43e65-0f0b-4649-8e30-c5b203400735">
