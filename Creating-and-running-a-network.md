@@ -53,8 +53,7 @@ network = CRI_network(axons=axons,connections=connections,config=config,outputs=
 ```python
 inputs = ['alpha','beta']
 currSpikes = network.step(inputs)
-```
-```python
+# Alternative
 potentials, currSpikes = network.step(inputs, membranePotential=True)
 ```
 # Updating Synapses
