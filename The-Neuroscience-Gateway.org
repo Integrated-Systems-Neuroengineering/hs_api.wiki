@@ -1,0 +1,51 @@
+The Neuroscience Gateway is an NIH funded project that allows neuroscience researchers access to super computing hardware to submit jobs to. Jobs can be created and submitted via a simple web portal that researchers can register to obtain access to. NSG hosts a variety of different tools relevant to the neuroscience community.
+
+NSG also provides access for the broader community to run jobs on the HiAER-Spike platform. After registering for an account with NSG jobs can be submitted as outlined below.
+
+* Creating Job Data
+- place your Python script in a folder and zip it
+** Create a Folder
+- create a task folder if there is none listed on the upper left
+- it's a place to hold related jobs
+#+attr_html: :width 1400px
+[[file:makeFolder.png]]
+** Upload Data
+- click on *Data* on the upper left
+- click *Upload/Enter Data*
+- upload the zip containing your Python script
+#+attr_html: :width 1400px
+[[file:uploadData.png]]
+** Create a Task
+- click *Tasks* on the upper left
+- click *Create New Task*
+#+attr_html: :width 1400px
+[[file:createTask.png]]
+** Select Data
+- click *Select Input Data*
+- select the zip file you previously uploaded
+#+attr_html: :width 1400px
+[[file:selectData.png]]
+** Select the tool
+- click *Select Tool*
+- click *Python on CRI*
+#+attr_html: :width 1400px
+[[file:selectTool.png]]
+** Select Parameters
+- click *8 Parameters Set*
+- make sure *Enter Main Input Python Filename* corresponds with the name of your python script
+- set the other parameters appropriately
+- click *Save Parameters*
+#+attr_html: :width 1300px
+[[file:parameters.png]]
+** Run Task
+- click *Save and Run*
+- click *OK* on the popup
+- you'll get an email when your job is complete
+#+attr_html: :width 1400px
+[[file:run.png]]
+** Downloading Data
+- click on your tasks name under the *Label* column
+- click *output*
+- download *output.tar.gz*
+#+attr_html: :width 1400px
+[[file:download.png]]
