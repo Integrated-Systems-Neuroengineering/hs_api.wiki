@@ -1,5 +1,5 @@
 # Defining A Network
-
+![example_network](https://github.com/Integrated-Systems-Neuroengineering/hs_api/assets/87155106/c74939fb-3117-49be-9eb5-f07ced8e23e5)
 ## Import the Needed Libraries
 ```python
 from l2s.api import CRI_network
