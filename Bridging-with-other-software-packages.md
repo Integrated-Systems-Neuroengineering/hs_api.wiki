@@ -51,7 +51,7 @@ net_bn = bn.fold(net)
 ```
 
 ## Quantization 
-Following the batch normalization folding, we need to quantize the weight of the model from floating point numbers to int16 data type that is supported by the FPGA. To quantize the weight, we need to provide a parameter alpha that approximates the range of the weights. 4 is a number that we found works well with SNN models trained with SpikingJelly. This parameter can be adjusted with hyperparameter tuning to further minimize the accuracy lost after quantization. 
+Following the batch normalization folding, we need to quantize the weight of the model and threshold of the spiking neurons from floating point numbers to int16 data type that is supported by the FPGA. To quantize the model, we need to provide a parameter alpha that approximates the range of the weights. 4 is a number that we found works well with SNN models trained with SpikingJelly. This parameter can be adjusted with hyperparameter tuning to further minimize the accuracy lost after quantization. 
 
 ```python
 
@@ -90,6 +90,24 @@ cn = CRI_Converter(num_steps = args.T,
                    v_threshold = int(v_threshold))
 
 cn.layer_converter(net_quan)
+```
+
+## Initiate the HiAER Spike SNN
+
+Now we have converted the network into HiAER Spike compatible format, we can define the a HiAER Spike SNN using the converter object. 
+
+```python
+
+config = {}
+config['neuron_type'] = "I&F"
+config['global_neuron_params'] = {}
+config['global_neuron_params']['v_thr'] = int(qn.v_threshold)
+
+softwareNetwork = CRI_network(dict(cn.axon_dict),
+                              connections=dict(cn.neuron_dict),
+                              config=config,target='simpleSim', 
+                              outputs = cn.output_neurons,
+                              coreID=1)
 ```
 
 
