@@ -16,6 +16,17 @@ configuration = {}
     configuration['global_neuron_params'] = {}
     configuration['global_neuron_params']['v_thr'] = 4
 ```
+## Defining a neuron model
+- HiAER-Spike supports specifying different models for different neurons
+- A set of model classes are provided
+  - Currently only variants of the integrate and fire model provided by the LIF_neuron class are supported
+- LIF_neuron models have 3 parameters
+  - threshold: determines the membrane potential at which the neuron spikes and the potential is reset to zero
+  - shift: controls the magnitude of random noise added to the membrane potential at each step. 0 
+  - leak: 
+```python
+N1 = LIF_neuron(threshold = 3, shift = 2, leak = 1)
+```
 ## Defining the Axons Dictionary
 - axons represent incoming synapses to the network
 - each axon has one or more postsynaptic neurons
