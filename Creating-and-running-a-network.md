@@ -28,12 +28,13 @@ axons = {'alpha': [('a', 3),('c', 2)],
 ## Defining the Connections Dictionary
 - connections defines the neurons in the network and the synapses between them
 - each neuron may have synapses to zero, one, or many postsynaptic neurons
+- each neuron must have a model specified by providing a neuron model object
 - keys in the connections and axons dictionaries must be mutually exclusive
 ```python
-connections = {'a': [('b', 1), ('d', 2)],
-                   'b': [],
-                   'c': [],
-                   'd': [('c', 1)]}
+connections = {'a': ([('b', 1), ('d', 2)], N1),
+                   'b': ([], N1),
+                   'c': ([], N1),
+                   'd': ([('c', 1)], N1)}
 ```
 ## Defining the Outputs List
 - outputs defines the neurons in the network the user wishes to receive spikes from
