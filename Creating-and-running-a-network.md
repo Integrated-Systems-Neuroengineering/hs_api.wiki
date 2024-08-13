@@ -23,7 +23,7 @@ configuration = {}
 - LIF_neuron models have 3 parameters
   - threshold: determines the membrane potential at which the neuron spikes and the potential is reset to zero
   - shift: controls the magnitude of random noise added to the membrane potential at each step. 0 
-  - leak: 
+  - leak: controls the voltage leakage that occurs during each timestep. $v=v-v/2^leak$
 ```python
 N1 = LIF_neuron(threshold = 3, shift = 2, leak = 1)
 ```
