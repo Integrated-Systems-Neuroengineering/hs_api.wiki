@@ -53,6 +53,7 @@ network = CRI_network(axons=axons,connections=connections,config=config,outputs=
   - inputs take the form of a list of axons to send spikes over at the given timestep
 - a list of spikes is returned
 - the *membranePotential* parameter may be set to *True* to return membrane potentials for all neurons in the network
+- you can also run networks on [[The Neuroscience Gateway]]
 ```python
 inputs = ['alpha','beta']
 currSpikes = network.step(inputs)
