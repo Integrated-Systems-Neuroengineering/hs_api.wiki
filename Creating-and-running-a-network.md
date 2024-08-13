@@ -5,24 +5,13 @@ The example network we'll define consists of 4 neurons (A, B, C, and D), 2 Axons
 ```python
 from l2s.api import CRI_network
 ```
-## Defining the Configuration Dictionary
-- specifies properties shared by every neuron in network
-- *neuron_type* specifies the type of neuron model to use
-- *global_neuron_params* is a sub-dictionary of the configuration dictionary
-  - *v_thr* is in the *global_neuron_params* dictionary, it sets the membrane potential threshold for all neurons in the network
-```python
-configuration = {}
-    configuration['neuron_type'] = "I&F"
-    configuration['global_neuron_params'] = {}
-    configuration['global_neuron_params']['v_thr'] = 4
-```
 ## Defining a neuron model
 - HiAER-Spike supports specifying different models for different neurons
 - A set of model classes are provided
   - Currently only variants of the integrate and fire model provided by the LIF_neuron class are supported
 - LIF_neuron models have 3 parameters
   - threshold: determines the membrane potential at which the neuron spikes and the potential is reset to zero
-  - shift: controls the magnitude of random noise added to the membrane potential at each step. 0 
+  - shift: controls the magnitude of random noise added to the membrane potential at each step. 
   - leak: controls the voltage leakage that occurs during each timestep. $v=v-v/2^{leak}$
 ```python
 N1 = LIF_neuron(threshold = 3, shift = 2, leak = 1)
