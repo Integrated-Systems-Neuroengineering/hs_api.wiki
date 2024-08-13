@@ -13,6 +13,7 @@ from l2s.api import CRI_network
   - threshold: determines the membrane potential at which the neuron spikes and the potential is reset to zero
   - shift: controls the magnitude of random noise added to the membrane potential at each step. 
   - leak: controls the voltage leakage that occurs during each timestep. $v=v-v/2^{leak}$
+![CRI neuron potential update](https://github.com/user-attachments/assets/fce466c6-75ab-49ea-a35a-daf151bd8960)
 ```python
 N1 = LIF_neuron(threshold = 3, shift = 2, leak = 1)
 ```
